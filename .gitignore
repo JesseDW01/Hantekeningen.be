@@ -60,3 +60,7 @@ wheels/
 .ruff_cache/
 .ipynb_checkpoints
 *.ipynb
+
+# Full-resolution sources (web versions live in public/)
+archief/album-originals/
+archief/Hantekeningen-font-*.png

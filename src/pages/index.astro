@@ -2,9 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
-import PaperCard from '../components/PaperCard.astro';
+import ComicStrip from '../components/ComicStrip.astro';
 import InkButton from '../components/InkButton.astro';
-import { portfolioItems } from '../lib/data.ts';
+import { albums } from '../lib/data.ts';
 import '../styles/global.css';
 ---
 
@@ -15,14 +15,14 @@ import '../styles/global.css';
     <!-- Hero -->
     <section class="min-h-[90vh] flex flex-col items-center justify-center px-6 py-20 text-center">
       <div class="max-w-3xl mx-auto">
-        <h1 class="text-5xl sm:text-6xl md:text-7xl font-bold text-ink mb-6 leading-tight">
+        <h1 class="hero-fade-up text-5xl sm:text-6xl md:text-7xl font-bold text-ink mb-6 leading-tight" style="animation-delay: 0.1s;">
           Hantekeningen
         </h1>
-        <p class="text-xl sm:text-2xl md:text-3xl text-graphite mb-10 max-w-2xl mx-auto">
+        <p class="hero-fade-up text-xl sm:text-2xl md:text-3xl text-graphite mb-10 max-w-2xl mx-auto" style="animation-delay: 0.3s;">
           Handgetekende illustraties op vierkant papier — elk met een verhaal.
         </p>
 
-        <div class="flex flex-wrap gap-4 justify-center">
+        <div class="hero-fade-up flex flex-wrap gap-4 justify-center" style="animation-delay: 0.5s;">
           <a href="/winkel" class="ink-button text-lg px-8 py-3">
             Ontdek de winkel
           </a>
@@ -31,51 +31,73 @@ import '../styles/global.css';
           </a>
         </div>
       </div>
+
+      <!-- Scroll indicator -->
+      <div class="hero-fade-up absolute bottom-10 left-1/2 -translate-x-1/2" style="animation-delay: 0.8s;">
+        <a href="#albums" class="flex flex-col items-center text-graphite hover:text-ink transition-colors">
+          <span class="text-sm mb-2">Scroll</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-bounce">
+            <path d="M12 5v14M5 12l7 7 7-7"/>
+          </svg>
+        </a>
+      </div>
     </section>
 
+    <style>
+      @keyframes heroFadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hero-fade-up {
+        opacity: 0;
+        animation: heroFadeUp 0.8s ease-out forwards;
+      }
+    </style>
+
     <!-- Albums & Shop -->
-    <section id="albums" class="py-16">
-      <div class="bg-white shadow-[0_4px_24px_rgba(0,0,0,0.08)] p-8 md:p-12 lg:p-16 transform rotate-[-0.3deg]"
+    <section id="albums" class="my-8">
+      <div class="relative bg-[#f8fafc] shadow-[0_8px_32px_rgba(0,0,0,0.1)] p-8 md:p-12 lg:p-16 transform rotate-[-0.3deg]"
            style="border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;">
-        <div class="text-center mb-12">
-          <h2 class="text-3xl sm:text-4xl font-bold text-ink mb-4">Albums</h2>
+          <div class="text-center mb-12">
+          <span class="text-xs text-graphite uppercase tracking-widest mb-2 block">Portfolio</span>
+          <h2 class="text-4xl sm:text-5xl font-bold text-ink mb-4">Albums</h2>
           <p class="text-lg text-graphite max-w-xl mx-auto">
             Een selectie van recente tekeningen, graphic novels en illustraties.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {portfolioItems.map((item) => (
-            <PaperCard class="flex flex-col h-full">
-              <div class="aspect-square mb-4 overflow-hidden border-2 border-dashed border-ink/20 rounded-sm">
-                <img
-                  src={item.image}
-                  alt={item.title}
-                  class="w-full h-full object-cover"
-                  loading="lazy"
-                />
-              </div>
-              <p class="text-xs text-graphite uppercase tracking-wide mb-2">{item.category}</p>
-              <h3 class="text-xl font-bold text-ink mb-2">{item.title}</h3>
-              <p class="text-graphite text-sm leading-relaxed flex-grow">{item.description}</p>
-            </PaperCard>
-          ))}
-        </div>
+        {albums.map((album) => (
+          <ComicStrip
+            title={album.title}
+            description={album.description}
+            pages={album.pages}
+            pdf={album.pdf}
+          />
+        ))}
 
-        <div class="text-center mt-12">
+        <div class="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div class="w-16 h-0.5 bg-ink/20 hidden sm:block"></div>
           <a href="/winkel" class="ink-button text-lg px-8 py-3">
-            Ga naar de winkel →
+            Bekijk de webshop →
           </a>
+          <div class="w-16 h-0.5 bg-ink/20 hidden sm:block"></div>
         </div>
       </div>
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="py-16">
-      <div class="bg-white shadow-[0_4px_24px_rgba(0,0,0,0.08)] p-8 md:p-12 lg:p-16 transform rotate-[0.3deg]"
+    <section id="contact" class="my-8">
+      <div class="relative bg-[#f8fafc] shadow-[0_8px_32px_rgba(0,0,0,0.1)] p-8 md:p-12 lg:p-16 transform rotate-[0.3deg]"
            style="border-radius: 15px 255px 15px 225px / 255px 15px 225px 15px;">
         <div class="text-center mb-12">
-          <h2 class="text-3xl sm:text-4xl font-bold text-ink mb-4">Contact</h2>
+          <span class="text-xs text-graphite uppercase tracking-widest mb-2 block">Get in touch</span>
+          <h2 class="text-4xl sm:text-5xl font-bold text-ink mb-4">Contact</h2>
           <p class="text-lg text-graphite">
             Heb je een vraag of wil je iets bestellen? Stuur een berichtje.
           </p>
@@ -92,7 +114,7 @@ import '../styles/global.css';
                 id="naam"
                 name="naam"
                 required
-                class="w-full px-4 py-3 bg-paper border-2 border-dashed border-ink/40 rounded-sm text-ink placeholder-graphite/60 focus:outline-none focus:border-ink"
+                class="w-full px-4 py-3 bg-paper border-2 border-ink/40 rounded-sm text-ink placeholder-graphite/60 focus:outline-none focus:border-ink"
                 placeholder="Jouw naam"
               />
             </div>
@@ -104,7 +126,7 @@ import '../styles/global.css';
                 id="email"
                 name="email"
                 required
-                class="w-full px-4 py-3 bg-paper border-2 border-dashed border-ink/40 rounded-sm text-ink placeholder-graphite/60 focus:outline-none focus:border-ink"
+                class="w-full px-4 py-3 bg-paper border-2 border-ink/40 rounded-sm text-ink placeholder-graphite/60 focus:outline-none focus:border-ink"
                 placeholder="jouw@email.nl"
               />
             </div>
@@ -116,12 +138,12 @@ import '../styles/global.css';
                 name="bericht"
                 rows="5"
                 required
-                class="w-full px-4 py-3 bg-paper border-2 border-dashed border-ink/40 rounded-sm text-ink placeholder-graphite/60 focus:outline-none focus:border-ink resize-y"
+                class="w-full px-4 py-3 bg-paper border-2 border-ink/40 rounded-sm text-ink placeholder-graphite/60 focus:outline-none focus:border-ink resize-y"
                 placeholder="Waarmee kan ik je helpen?"
               ></textarea>
             </div>
 
-            <div class="text-center">
+            <div class="text-center pt-4">
               <InkButton type="submit" class="text-lg px-8 py-3">
                 Verstuur
               </InkButton>

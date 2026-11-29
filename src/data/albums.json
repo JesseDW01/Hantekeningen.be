@@ -1,0 +1,38 @@
+[
+  {
+    "id": "album-001",
+    "title": "Inspecteur Zabberlip",
+    "description": "Een humoristische detective strip vol onverwachte wendingen.",
+    "cover": "/albums/inspecteur-zabberlip/Zonder twijfel een pistool - p00.jpg",
+    "pages": [
+      "/albums/inspecteur-zabberlip/Zonder twijfel een pistool - p00.jpg",
+      "/albums/inspecteur-zabberlip/Zonder twijfel een pistool - p01.jpg",
+      "/albums/inspecteur-zabberlip/Zonder twijfel een pistool - p02.jpg",
+      "/albums/inspecteur-zabberlip/Zonder twijfel een pistool - p03.jpg",
+      "/albums/inspecteur-zabberlip/Zonder twijfel een pistool - p04.jpg",
+      "/albums/inspecteur-zabberlip/Zonder twijfel een pistool - p05.jpg",
+      "/albums/inspecteur-zabberlip/Zonder twijfel een pistool - p06.jpg",
+      "/albums/inspecteur-zabberlip/Zonder twijfel een pistool - p07.jpg"
+    ],
+    "pdf": "/albums/Inspecteur Zabberlip_web.pdf",
+    "category": "Stripverhaal"
+  },
+  {
+    "id": "album-002",
+    "title": "Spooky & Sara",
+    "description": "Een avontuurlijk verhaal over twee vrienden op weg naar de bergen.",
+    "cover": "/albums/spooky-sara/Gaan naar de bergen - p00.jpg",
+    "pages": [
+      "/albums/spooky-sara/Gaan naar de bergen - p00.jpg",
+      "/albums/spooky-sara/Gaan naar de bergen - p01.jpg",
+      "/albums/spooky-sara/Gaan naar de bergen - p02.jpg",
+      "/albums/spooky-sara/Gaan naar de bergen - p03.jpg",
+      "/albums/spooky-sara/Gaan naar de bergen - p04.jpg",
+      "/albums/spooky-sara/Gaan naar de bergen - p05.jpg",
+      "/albums/spooky-sara/Gaan naar de bergen - p06.jpg",
+      "/albums/spooky-sara/Gaan naar de bergen - p07.jpg"
+    ],
+    "pdf": "/albums/Spooky & Sara_web.pdf",
+    "category": "Stripverhaal"
+  }
+]

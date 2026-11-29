@@ -16,3 +16,13 @@ export interface PortfolioItem {
   image: string;
   category: string;
 }
+
+export interface Album {
+  id: string;
+  title: string;
+  description: string;
+  cover: string;
+  pages: string[];
+  pdf: string;
+  category: string;
+}
